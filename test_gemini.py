@@ -1,7 +1,8 @@
+import os
 import google.generativeai as genai
 
 # Test Gemini API
-GEMINI_API_KEY = "AIzaSyCE5vVXwMaXGcMjYqalQsY9iWxsKuHuPYw"
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 genai.configure(api_key=GEMINI_API_KEY)
 
 try:

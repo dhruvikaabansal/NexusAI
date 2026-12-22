@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
+import os
 import sqlite3
 import pandas as pd
 import google.generativeai as genai
@@ -12,10 +13,10 @@ router = APIRouter()
 retriever = Retriever()
 
 # Configure Gemini
-# In production, use os.environ.get("GEMINI_API_KEY")
-GEMINI_API_KEY = "AIzaSyCE5vVXwMaXGcMjYqalQsY9iWxsKuHuPYw"
-genai.configure(api_key=GEMINI_API_KEY)
-# Using 2.5 Flash as it is available for this key
+# The key comes from the environment (GEMINI_API_KEY), never from the source.
+# Without one the chatbot still answers from the retrieved data, unsummarised.
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+genai.configure(api_key=GEMINI_API_KEY or None)
 model = genai.GenerativeModel('gemini-2.5-flash')
 
 class ChatRequest(BaseModel):

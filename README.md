@@ -37,7 +37,8 @@ NexusAI is an intelligent enterprise dashboard for manufacturing. It centralizes
     python scripts/ingest_synthetic.py
     python scripts/init_db.py
     ```
-4.  Run Server:
+4.  Set your Gemini key in the environment as `GEMINI_API_KEY` (see `.env.example`). Never put it in the code.
+5.  Run Server:
     ```bash
     uvicorn app.main:app --reload
     ```
